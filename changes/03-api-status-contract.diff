@@ -1,0 +1,13 @@
+diff --git a/src/points.js b/src/points.js
+--- a/src/points.js
++++ b/src/points.js
+@@ -61,7 +61,7 @@ export function transferPoints({ from, to, amount, requestId }) {
+     requestId,
+     from,
+     to,
+     amount,
+-    status: "completed",
++    status: "processed",
+   };
+
+   transfers.push(transfer);
