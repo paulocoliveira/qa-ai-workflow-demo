@@ -30,7 +30,7 @@ export function assertCanTransfer(sender, receiver, amount) {
   if (!receiver) throw new Error("RECEIVER_NOT_FOUND");
   if (!sender.active) throw new Error("SENDER_INACTIVE");
   if (amount <= 0) throw new Error("INVALID_AMOUNT");
-  if (sender.balance < amount) throw new Error("INSUFFICIENT_FUNDS");
+  if (sender.balance <= amount) throw new Error("INSUFFICIENT_FUNDS");
 }
 
 export function transferPoints({ from, to, amount, requestId }) {
