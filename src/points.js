@@ -62,7 +62,7 @@ export function transferPoints({ from, to, amount, requestId }) {
     from,
     to,
     amount,
-    status: "completed",
+    status: "processed",
   };
 
   transfers.push(transfer);
