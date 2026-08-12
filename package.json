@@ -1,21 +1,22 @@
 {
   "name": "qa-ai-workflow-demo",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
   "description": "Demo: turn QA knowledge into a reusable AI skill with OpenCode.",
   "type": "module",
   "scripts": {
     "test": "node --test",
     "setup": "bash scripts/setup-demo.sh",
+    "verify": "bash scripts/verify-demo.sh",
     "demo:generic": "bash scripts/prepare-generic-demo.sh",
     "demo:skill": "bash scripts/prepare-skill-demo.sh",
     "demo:reset": "bash scripts/reset-demo.sh",
-    "demo:change:1": "bash scripts/apply-change.sh 1",
-    "demo:change:2": "bash scripts/apply-change.sh 2",
-    "demo:change:3": "bash scripts/apply-change.sh 3",
+    "demo:change:1": "bash scripts/checkout-demo-branch.sh feature/balance-boundary",
+    "demo:change:2": "bash scripts/checkout-demo-branch.sh feature/inactive-vip-bypass",
+    "demo:change:3": "bash scripts/checkout-demo-branch.sh feature/status-contract",
     "skill:on": "bash scripts/enable-skill.sh",
     "skill:off": "bash scripts/disable-skill.sh",
     "skill:status": "bash scripts/skill-status.sh",
-    "verify": "bash scripts/verify-demo.sh"
+    "branches:setup": "bash scripts/create-demo-branches.sh"
   }
 }

@@ -24,6 +24,14 @@ ls -la .opencode/commands
 
 Reabra o OpenCode na raiz do projeto.
 
+## `/qa-local-review` não aparece
+
+```bash
+ls -la .opencode/commands
+```
+
+Reabra o OpenCode na raiz do projeto.
+
 ## A skill não aparece
 
 ```bash
@@ -34,12 +42,23 @@ ls -la .opencode/skills/qa-risk-reviewer
 
 Depois reabra o OpenCode.
 
-## O patch não aplica
+## A feature branch não existe
 
 ```bash
-npm run demo:reset
-npm run demo:change:1
+npm run branches:setup
+git branch --list
 ```
+
+Se a branch já existe, o script avisa e não recria.
+
+## O checkout falha porque a working tree está suja
+
+```bash
+git status --short
+```
+
+Faça commit ou stash das suas alterações antes de trocar de branch.
+Os scripts da demo não descartam alterações locais automaticamente.
 
 ## Testes não executam
 

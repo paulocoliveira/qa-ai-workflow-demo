@@ -11,6 +11,15 @@ metadata:
 
 Use this skill when the user asks to review a code change, pull request, diff, user story, or implementation from a Quality Engineering perspective.
 
+The input to review can be supplied as any of the following:
+
+- a local diff of uncommitted work (`git diff`);
+- a branch diff against a base branch (`git diff <base>...HEAD`);
+- a pull request;
+- an implementation or user story description.
+
+The method does not depend on a specific base branch (such as `master`); it works with any workflow where a feature branch is compared against its point of divergence.
+
 The goal is not to generate the largest possible list of test cases.
 
 The goal is to produce a focused and evidence-oriented risk analysis that helps a team decide:

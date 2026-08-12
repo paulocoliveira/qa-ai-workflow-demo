@@ -28,17 +28,55 @@ else
 fi
 
 chmod +x scripts/*.sh
-bash scripts/disable-skill.sh >/dev/null
+
+echo
+echo "== Initializing Git repository (if needed) =="
 
 if [ ! -d .git ]; then
   echo "== Initializing Git repository =="
-  git init
+  git init >/dev/null
   git add .
-  git -c user.name="QA Demo" -c user.email="qa-demo@example.com" commit -m "Initial demo baseline"
+  git -c user.name="QA Demo" -c user.email="qa-demo@example.com" \
+    commit -m "Initial demo baseline" >/dev/null
 else
   echo "Git repository already initialized."
 fi
 
+echo
+echo "== Ensuring master branch =="
+CURRENT="$(git branch --show-current || true)"
+if [ -z "$CURRENT" ]; then
+  CURRENT="master"
+fi
+if ! git show-ref --verify --quiet refs/heads/master; then
+  if [ "$CURRENT" = "master" ] || [ -z "$CURRENT" ]; then
+    git -c user.name="QA Demo" -c user.email="qa-demo@example.com" \
+      commit --allow-empty -m "Initial demo baseline" >/dev/null 2>&1 || true
+    git branch -m master 2>/dev/null || true
+  else
+    git branch master "$CURRENT" >/dev/null 2>&1 || true
+  fi
+fi
+
+git checkout master >/dev/null 2>&1 || true
+
+echo
+echo "== Disabling skill =="
+bash scripts/disable-skill.sh >/dev/null
+
+echo
+echo "== Creating feature branches =="
+bash scripts/create-demo-branches.sh
+
+echo
+echo "== Back to master =="
+git checkout master >/dev/null 2>&1 || true
+
+echo
+echo "== Disabling skill =="
+bash scripts/disable-skill.sh >/dev/null
+
+echo
 echo "== Running tests =="
 npm test
 

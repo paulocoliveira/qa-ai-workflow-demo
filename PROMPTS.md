@@ -1,16 +1,26 @@
 # Textos da demonstração
 
-## Sem skill
+## Sem skill (feature branch inteira)
 
 ```text
-Analise o git diff atual e sugira testes. Não altere arquivos.
+Analise esta branch em relação à master e sugira os testes mais importantes. Não altere arquivos.
 ```
 
-## Com skill
+## Com skill — feature branch
 
 ```text
 /qa-risk-review
 ```
+
+Analisa a feature branch inteira contra `master` (`git diff master...HEAD`).
+
+## Com skill — mudanças locais
+
+```text
+/qa-local-review
+```
+
+Analisa alterações ainda não commitadas (`git diff`).
 
 ## Comparação
 

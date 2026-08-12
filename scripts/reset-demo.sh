@@ -3,8 +3,30 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-bash scripts/disable-skill.sh
-if [ -d .git ]; then
-  git checkout -- src/points.js tests/points.test.js
+if [ ! -d .git ]; then
+  echo "ERROR: Run 'npm run setup' first."
+  exit 1
 fi
-echo "Demo restored to original code with the skill disabled."
+
+echo "== Checking working tree =="
+if ! git diff --quiet; then
+  echo "ERROR: Working tree is dirty. Commit or stash your changes before resetting."
+  git status --short
+  exit 1
+fi
+
+echo
+echo "== Disabling skill =="
+bash scripts/disable-skill.sh
+
+echo
+echo "== Checking out master =="
+git checkout master
+
+echo
+echo "== Final status =="
+bash scripts/skill-status.sh
+echo
+git status --short
+echo
+echo "Demo restored: on master with the skill disabled."

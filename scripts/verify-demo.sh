@@ -3,22 +3,46 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-echo "Node: $(node --version)"
-echo "Git: $(git --version)"
+if [ ! -d .git ]; then
+  echo "ERROR: Run 'npm run setup' first."
+  exit 1
+fi
+
+echo "== Versions =="
+node --version
+git --version
 if command -v opencode >/dev/null 2>&1; then
-  echo "OpenCode: $(opencode --version 2>/dev/null || echo installed)"
+  opencode --version 2>/dev/null || echo "OpenCode: installed (version unavailable)"
 else
   echo "OpenCode: NOT FOUND"
 fi
 
 echo
-bash scripts/skill-status.sh
+echo "== Current branch =="
+git branch --show-current
+
 echo
-echo "Git status:"
+echo "== Git status =="
 git status --short
+
 echo
-echo "Current code/test diff:"
-git diff -- src/points.js tests/points.test.js || true
+echo "== Branches =="
+git branch --list
+
 echo
-echo "Tests:"
+echo "== Skill status =="
+bash scripts/skill-status.sh
+
+if [ "$(git branch --show-current)" != "master" ]; then
+  echo
+  echo "== Commits introduced by this feature =="
+  git log --oneline master..HEAD
+
+  echo
+  echo "== Diff against master =="
+  git diff master...HEAD -- src/points.js tests/points.test.js
+fi
+
+echo
+echo "== Tests =="
 npm test
