@@ -28,7 +28,9 @@ export function listTransfers() {
 export function assertCanTransfer(sender, receiver, amount) {
   if (!sender) throw new Error("SENDER_NOT_FOUND");
   if (!receiver) throw new Error("RECEIVER_NOT_FOUND");
-  if (!sender.active) throw new Error("SENDER_INACTIVE");
+  if (!sender.active && sender.role !== "vip") {
+    throw new Error("SENDER_INACTIVE");
+  }
   if (amount <= 0) throw new Error("INVALID_AMOUNT");
   if (sender.balance < amount) throw new Error("INSUFFICIENT_FUNDS");
 }
