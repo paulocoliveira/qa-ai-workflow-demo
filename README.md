@@ -1,20 +1,24 @@
-# QA AI Workflow Demo — versão 4
+Leia em português: [README.pt-BR.md](README.pt-BR.md)
 
-Demonstração para a talk **Pare de apenas pedir: transforme o seu conhecimento de QA numa ferramenta de IA**.
+# QA AI Workflow Demo (version 4)
 
-## Fluxo
+Demo for the talk **Stop just prompting: turn your QA knowledge into an AI tool**.
 
-1. Skill desativada: análise genérica da feature branch.
-2. Skill ativada: análise especializada pelo framework CHANGE.
+**What this repo demonstrates:** how `AGENTS.md` (always-on project context) combines with a toggleable Agent Skill (`qa-risk-reviewer`, built on the CHANGE framework) to turn generic AI code review into a specialized QA risk analysis. You switch the skill on and off with `npm run skill:on` / `npm run skill:off`, and check which one the agent actually loaded with `npm run skill:status`, so the difference you see is a result you can verify, not a guess.
 
-A fonte da skill fica em `skill-source/`, fora do caminho que o OpenCode descobre.
-`npm run skill:on` copia a skill para `.opencode/skills/`.
-`npm run skill:off` remove a cópia ativa.
+## Flow
 
-## Modelo de branches
+1. Skill disabled: generic analysis of the feature branch.
+2. Skill enabled: specialized analysis using the CHANGE framework.
 
-As mudanças analisadas não são mais patches locais aplicados com `git apply`.
-Cada mudança vive em uma feature branch independente, derivada de `master`:
+The skill source lives in `skill-source/`, outside the path OpenCode discovers.
+`npm run skill:on` copies the skill into `.opencode/skills/`.
+`npm run skill:off` removes the active copy.
+
+## Branch model
+
+The changes under review are no longer local patches applied with `git apply`.
+Each change lives in its own independent feature branch, derived from `master`:
 
 ```text
 master
@@ -26,16 +30,16 @@ master
    +-- feature/status-contract
 ```
 
-Cada branch contém apenas uma mudança funcional e um commit.
+Each branch contains only one functional change and one commit.
 
-### A diferença entre `git diff` e `git diff master...HEAD`
+### The difference between `git diff` and `git diff master...HEAD`
 
-- `git diff` mostra apenas alterações **não commitadas** na working tree.
-- `git diff master...HEAD` mostra tudo que a feature branch introduziu desde o **ponto de divergência** com `master` (os commits da branch).
+- `git diff` shows only **uncommitted** changes in the working tree.
+- `git diff master...HEAD` shows everything the feature branch introduced since the **point of divergence** from `master` (the branch's commits).
 
-A demo usa `master...HEAD` para analisar a branch inteira, não trabalho em andamento.
+The demo uses `master...HEAD` to analyze the whole branch, not work in progress.
 
-## Início rápido
+## Quick start
 
 ```bash
 npm run setup
@@ -43,55 +47,57 @@ npm run demo:generic
 opencode
 ```
 
-No OpenCode:
+In OpenCode:
 
 ```text
-Analise esta branch em relação à master e sugira os testes mais importantes. Não altere arquivos.
+Analyze this branch against master and suggest the most important tests. Do not change any files.
 ```
 
-Feche o OpenCode:
+(The original demo prompt is in Portuguese; see `README.pt-BR.md`.)
+
+Close OpenCode, then:
 
 ```bash
 npm run demo:skill
 opencode
 ```
 
-No OpenCode:
+In OpenCode:
 
 ```text
 /qa-risk-review
 ```
 
-## Dois workflows de revisão
+## Two review workflows
 
-- `/qa-risk-review` — analisa a **feature branch inteira** contra `master` (`git diff master...HEAD`).
-- `/qa-local-review` — analisa **mudanças locais ainda não commitadas** (`git diff`).
+- `/qa-risk-review` analyzes the **whole feature branch** against `master` (`git diff master...HEAD`).
+- `/qa-local-review` analyzes **local, uncommitted changes** (`git diff`).
 
-Ambos usam a mesma skill `qa-risk-reviewer` e o framework CHANGE.
+Both use the same `qa-risk-reviewer` skill and the CHANGE framework.
 
-## Prova de reutilização
+## Proof of reuse
 
 ```bash
 npm run demo:change:2
 opencode
 ```
 
-No OpenCode:
+In OpenCode:
 
 ```text
 /qa-risk-review
 ```
 
-A ideia é provar:
+The idea is to show:
 
 ```text
-nova mudança
+new change
 +
-mesma skill
+same skill
 +
-mesmo framework CHANGE
+same CHANGE framework
 =
-análise adaptada ao novo contexto
+analysis adapted to the new context
 ```
 
-Leia também `DEMO-RUNBOOK.md`, `PROJECT-GUIDE.md` e `TROUBLESHOOTING.md`.
+See also `DEMO-RUNBOOK.md`, `PROJECT-GUIDE.md` and `TROUBLESHOOTING.md` (currently in Portuguese).
