@@ -2,7 +2,7 @@ Leia em português: [README.pt-BR.md](README.pt-BR.md)
 
 # QA AI Workflow Demo (version 4)
 
-Demo for the talk **Stop just prompting: turn your QA knowledge into an AI tool**.
+Demo for the talk **Stop just prompting: turn your QA knowledge into an AI tool** (The Test Tribe Porto meetup, Aug 2026).
 
 **What this repo demonstrates:** how `AGENTS.md` (always-on project context) combines with a toggleable Agent Skill (`qa-risk-reviewer`, built on the CHANGE framework) to turn generic AI code review into a specialized QA risk analysis. You switch the skill on and off with `npm run skill:on` / `npm run skill:off`, and check which one the agent actually loaded with `npm run skill:status`, so the difference you see is a result you can verify, not a guess.
 

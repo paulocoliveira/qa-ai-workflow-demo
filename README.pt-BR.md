@@ -2,7 +2,7 @@ Read in English: [README.md](README.md)
 
 # QA AI Workflow Demo — versão 4
 
-Demonstração para a talk **Pare de apenas pedir: transforme o seu conhecimento de QA numa ferramenta de IA**.
+Demonstração para a talk **Pare de apenas pedir: transforme o seu conhecimento de QA numa ferramenta de IA** (meetup da The Test Tribe Porto, agosto de 2026).
 
 ## Fluxo
 
